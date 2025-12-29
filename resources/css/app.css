@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+    /* Palette personnalisée "Volcanic & Lagon" */
+    --color-brand-black: #0f172a;
+    --color-brand-dark: #1e293b;
+    --color-brand-primary: #0ea5e9; /* Lagon Bleu */
+    --color-brand-accent: #f43f5e;  /* Corail */
+    --color-brand-surface: rgba(255, 255, 255, 0.05);
+    
+    /* Typographie */
+    --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    
+    /* Animations & Transitions */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --animate-float: float 6s ease-in-out infinite;
+}
+
+/* Configuration de base */
+body {
+    background-color: var(--color-brand-black);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* --- CORRECTION ICI --- */
+
+/* 1. La classe de base pour l'effet de verre */
+@utility glass-panel {
+    background: var(--color-brand-surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 2. La classe pour l'effet au survol (Corrigée) */
+@utility glass-panel-hover {
+    transition: all 0.4s var(--ease-out-expo);
+
+    /* On utilise l'imbrication native CSS au lieu de mettre :hover dans le nom */
+    &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.15);
+    }
+}
+
+/* Animation Keyframes */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}

@@ -7,6 +7,8 @@ use App\Http\Controllers\ClientAreaController;
 use App\Http\Controllers\Admin\AdminTicketController;
 use App\Http\Controllers\BlogController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
+use Inertia\Inertia;
 
 // Page d'accueil (Layout principal)
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -21,6 +23,9 @@ Route::get('/quote/success', function () {
     return Inertia::render('Quote/Success');
 })->name('quote.success');
 
+Route::get('/simulation/sent', function () {
+    return Inertia::render('Simulator/Success');
+})->name('simulator.success');
 
 // Le Simulateur
 Route::get('/simulator', [SimulatorController::class, 'show'])->name('simulator.show');
@@ -50,8 +55,10 @@ Route::middleware(['auth'])->group(function () {
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(function () {
     // Dashboard (Placeholder simple)
-    Route::get('/', function () { return inertia('Admin/Dashboard'); })->name('dashboard');
-    
+    Route::get('/', [AdminController::class, 'index'])->name('admin.dashboard');
+    // Routes Profil
+    Route::get('/admin/profile', [AdminProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::post('/admin/profile', [AdminProfileController::class, 'update'])->name('admin.profile.update');
     // Tickets
     Route::get('/tickets', [AdminTicketController::class, 'index'])->name('tickets.index');
     Route::get('/tickets/{ticket}', [AdminTicketController::class, 'show'])->name('tickets.show');

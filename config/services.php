@@ -38,4 +38,7 @@ return [
         'url' => env('ABBY_API_URL'),
         'key' => env('ABBY_API_KEY'),
     ],
+    'brevo' => [
+        'key' => env('BREVO_KEY'), // C'est cette valeur qui est passée au Transport ci-dessus
+    ],
 ];

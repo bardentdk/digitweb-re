@@ -53,7 +53,7 @@ class SimulatorController extends Controller
         ProcessAbbyQuote::dispatch($quote);
 
         // 5. Redirection avec message de succès
-        return to_route('simulator.show')->with('success', [
+        return to_route('simulator.success')->with('success', [
             'title' => 'Devis en cours de génération !',
             'message' => "Merci {$validated['contact']['name']}, votre estimation a été enregistrée. Vous recevrez votre devis officiel PDF par email d'ici quelques minutes.",
             'reference' => $reference

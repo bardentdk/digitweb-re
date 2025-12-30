@@ -48,7 +48,9 @@ return [
             'timeout' => null,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
-
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
         'ses' => [
             'transport' => 'ses',
         ],
@@ -60,7 +62,7 @@ return [
             //     'timeout' => 5,
             // ],
         ],
-
+        
         'resend' => [
             'transport' => 'resend',
         ],
@@ -111,8 +113,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => env('MAIL_FROM_ADDRESS', 'dtambon@australeformation.com'),
+        'name' => env('MAIL_FROM_NAME', 'Digitweb Réunion'),
     ],
 
 ];

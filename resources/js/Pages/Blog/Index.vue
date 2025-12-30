@@ -1,7 +1,7 @@
 <script setup>
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { Link, Head } from '@inertiajs/vue3';
-import { CalendarBlank, Tag, ArrowRight } from '@phosphor-icons/vue';
+import { PhCalendarBlank, PhTag, PhArrowRight } from '@phosphor-icons/vue';
 
 defineProps({
     posts: Object
@@ -38,8 +38,8 @@ defineProps({
 
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="flex items-center gap-4 text-xs text-slate-500 mb-4 font-mono">
-                            <span class="flex items-center gap-1"><CalendarBlank /> {{ new Date(post.published_at).toLocaleDateString() }}</span>
-                            <span v-if="post.tags" class="flex items-center gap-1 text-brand-primary"><Tag /> {{ post.tags[0] }}</span>
+                            <span class="flex items-center gap-1"><PhCalendarBlank /> {{ new Date(post.published_at).toLocaleDateString() }}</span>
+                            <span v-if="post.tags" class="flex items-center gap-1 text-brand-primary"><PhTag /> {{ post.tags[0] }}</span>
                         </div>
 
                         <h2 class="text-xl font-bold text-white mb-3 group-hover:text-brand-primary transition-colors line-clamp-2">
@@ -54,7 +54,7 @@ defineProps({
 
                         <div class="mt-auto pt-6 border-t border-white/5">
                             <Link :href="route('blog.show', post.slug)" class="flex items-center gap-2 text-sm font-bold text-white group-hover:gap-3 transition-all">
-                                Lire l'article <ArrowRight class="text-brand-primary" />
+                                Lire l'article <PhArrowRight class="text-brand-primary" />
                             </Link>
                         </div>
                     </div>

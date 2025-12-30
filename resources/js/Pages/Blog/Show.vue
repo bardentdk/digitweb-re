@@ -1,7 +1,7 @@
 <script setup>
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { Link, Head } from '@inertiajs/vue3';
-import { ArrowLeft, User, CalendarBlank, ShareNetwork } from '@phosphor-icons/vue';
+import { PhArrowLeft, PhUser, PhCalendarBlank, PhShareNetwork } from '@phosphor-icons/vue';
 
 defineProps({
     post: Object
@@ -20,7 +20,7 @@ defineProps({
                  
                  <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
                     <Link :href="route('blog.index')" class="inline-flex items-center gap-2 text-slate-400 hover:text-white mb-8 transition-colors text-sm">
-                        <ArrowLeft /> Retour au blog
+                        <PhArrowLeft /> Retour au blog
                     </Link>
 
                     <div class="flex items-center justify-center gap-4 text-xs font-mono text-brand-primary mb-6">
@@ -35,10 +35,10 @@ defineProps({
 
                     <div class="flex items-center justify-center gap-8 text-sm text-slate-400">
                         <div class="flex items-center gap-2">
-                            <User weight="fill" /> <span>{{ post.author.name }}</span>
+                            <PhUser weight="fill" /> <span>{{ post.author.name }}</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <CalendarBlank weight="fill" /> <span>{{ new Date(post.published_at).toLocaleDateString() }}</span>
+                            <PhCalendarBlank weight="fill" /> <span>{{ new Date(post.published_at).toLocaleDateString() }}</span>
                         </div>
                     </div>
                  </div>
@@ -53,7 +53,7 @@ defineProps({
             <div class="max-w-3xl mx-auto px-6 pt-8 border-t border-white/10 flex justify-between items-center">
                 <span class="text-slate-500 text-sm">Vous avez aimé cet article ?</span>
                 <button class="flex items-center gap-2 text-white hover:text-brand-primary transition-colors">
-                    <ShareNetwork class="w-5 h-5" /> Partager
+                    <PhShareNetwork class="w-5 h-5" /> Partager
                 </button>
             </div>
         </article>
